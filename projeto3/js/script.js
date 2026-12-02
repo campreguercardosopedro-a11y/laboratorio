@@ -4,8 +4,16 @@ function contadorDeProdutosnoCarrinho() {
   carrinho.forEach((produto) => (contador += produto.quantidade));
   return contador;
 }
-function atualizarContadorDeProdutosNoCarrinho(){
-    document.getElementById('carrinho-quantidade').textContent = contadorDeProdutosnoCarrinho();
+function atualizarContadorDeProdutosNoCarrinho() {
+  let carrinhoQuantidade = contadorDeProdutosnoCarrinho();
+  let contador = document.getElementById("carrinho-quantidade");
+  let contadorMobile = document.getElementById("carrinho-quantidade-m");
+  if (contador) {
+    contador.textContent = carrinhoQuantidade;
+  }
+  if (contadorMobile) {
+    contadorMobile.textContent = carrinhoQuantidade;
+  }
 }
 document.getElementById("hamburguer").addEventListener("click", function () {
   document.getElementById("menu").classList.toggle("d-block");
