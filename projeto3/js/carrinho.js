@@ -1,10 +1,45 @@
+function atualizaTotalDoProdutoNaLinha(id) {
+  let carrinho = JSON.parse(localStorage.getItem("carrinho"));
+  let produto = carrinho.find((produto) => produto.id === id);
+  document.getElementById(`total-produto-${id}`).textContent =
+    "R$ " + (produto.preco * produto.quantidade).toFixed(2).replace(".", ",");
+}
+function quantidadeDoProdutoNoCarrinho(id) {
+  let carrinho = JSON.parse(localStorage.getItem("carrinho"));
+  let produto = carrinho.find((produto) => produto.id === id);
+  return produto.quantidade;
+}
+function atualizaQuantidadeDoProdutoNaLinha(id) {
+  document.getElementById(`quantidade-produto-${id}`).textContent =
+    quantidadeDoProdutoNoCarrinho(id);
+}
 function aumentaQuantidadeDoProdutoNoCarrinho(id) {
   let carrinho = JSON.parse(localStorage.getItem("carrinho"));
   let produto = carrinho.find((produto) => produto.id === id);
   if (produto) {
     produto.quantidade += 1;
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    atualizaTotalDoProdutoNaLinha(id);
+    atualizaQuantidadeDoProdutoNaLinha(id);
+    atualizarContadorDeProdutosNoCarrinho();
   }
+}
+function diminuiQuantidadeDoProdutoNoCarrinho(id) {
+  let carrinho = JSON.parse(localStorage.getItem("carrinho"));
+  let produto = carrinho.find((produto) => produto.id === id);
+  if (produto) {
+    if (produto.quantidade > 1) {
+      produto.quantidade -= 1;
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      atualizaTotalDoProdutoNaLinha(id);
+      atualizaQuantidadeDoProdutoNaLinha(id);
+      atualizarContadorDeProdutosNoCarrinho();
+    }
+  }
+}
+function removerProdutoDoCarrinho(id){
+  let confirmacao = window.confirm('Deseja realmente excluir o produto do carrinho?');
+  console.log(confirmacao);
 }
 document.addEventListener("DOMContentLoaded", () => {
   let carrinho = JSON.parse(localStorage.getItem("carrinho"));
@@ -21,10 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 </span>
               </td>
               <td class="text-center">
-                <button class="btn btn-light">
+                <button class="btn btn-light" onclick="diminuiQuantidadeDoProdutoNoCarrinho(${produto.id})">
                   <i class="fa-solid fa-minus"></i>
                 </button>
-                <button class="btn btn-light">
+                <button class="btn btn-light" id="quantidade-produto-${produto.id}" >
                   ${produto.quantidade}
                 </button>
                 <button class="btn btn-light" onclick="aumentaQuantidadeDoProdutoNoCarrinho(${produto.id})">
@@ -34,11 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
               <td class="text-center">
                 R$ ${produto.preco.toFixed(2).replace(".", ",")}
               </td>
-              <td class="text-center">
+              <td class="text-center" id="total-produto-${produto.id}">
                 R$ ${(produto.preco * produto.quantidade).toFixed(2).replace(".", ",")}
               </td>
               <td class="text-center">
-                <button class="btn btn-warning">
+                <button class="btn btn-warning" onclick="removerProdutoDoCarrinho(${produto.id})">
                   <i class="fa-solid fa-xmark"></i>
                 </button>
               </td>
